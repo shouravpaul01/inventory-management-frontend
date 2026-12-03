@@ -7,7 +7,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -197,7 +196,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     : user?.roles?.[0] || "Staff";
 
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar collapsible="none" {...props}>
       <SidebarHeader className="border-b border-border/40 p-2">
         <Logo href="/dashboard" />
       </SidebarHeader>
@@ -213,13 +212,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter className="border-t border-border/40 p-3 space-y-2">
         {/* User Mini Card */}
         {user && (
-          <div className="flex items-center gap-2.5 rounded-lg bg-muted/60 p-2 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center">
+          <div className="flex items-center gap-2.5 rounded-lg bg-muted/60 p-2">
             <Avatar className="size-8 shrink-0">
               <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
                 {userInitials}
               </AvatarFallback>
             </Avatar>
-            <div className="flex flex-col overflow-hidden text-left leading-tight group-data-[collapsible=icon]:hidden">
+            <div className="flex flex-col overflow-hidden text-left leading-tight">
               <span className="text-xs font-semibold truncate text-foreground">
                 {user.firstName} {user.lastName || ""}
               </span>
@@ -243,11 +242,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           onClick={handleLogout}
         >
           <LogOut className="size-4 shrink-0" />
-          <span className="group-data-[collapsible=icon]:hidden">Sign Out</span>
+          <span>Sign Out</span>
         </Button>
       </SidebarFooter>
-
-      <SidebarRail />
     </Sidebar>
   );
 }

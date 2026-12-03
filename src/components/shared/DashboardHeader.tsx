@@ -59,10 +59,10 @@ export default function DashboardHeader() {
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border/60 bg-background/95 px-4 backdrop-blur transition-[width,height] ease-linear">
-      {/* Left section: Sidebar trigger + Department context */}
+      {/* Left section: Mobile sidebar trigger + Department context */}
       <div className="flex items-center gap-2.5">
-        <SidebarTrigger className="-ml-1" />
-        <Separator orientation="vertical" className="h-4 my-auto" />
+        <SidebarTrigger className="-ml-1 md:hidden" />
+        <Separator orientation="vertical" className="h-4 my-auto md:hidden" />
 
         <div className="flex items-center gap-2">
           {department ? (

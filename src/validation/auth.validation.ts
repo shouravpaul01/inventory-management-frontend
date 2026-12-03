@@ -11,32 +11,6 @@ export const loginSchema = z.object({
     .min(6, "Password must be at least 6 characters"),
 });
 
-
-
-export const registerSchema = z.object({
-  full_name: z.string().min(2, "Full name is required"),
-  email: z.string().email("Invalid email"),
-
-  category: z.string().min(1, "Category is required"),
-
-  image: z.array(z.string()).min(1, "Profile image is required"),
-  licence_image: z.array(z.string()).optional(),
-  id_image: z.array(z.string()).min(1, "ID image is required"),
-  id_with_image: z.array(z.string()).min(1, "ID with image is required"),
-
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  confirm_password: z.string().nonempty("Confirm password is required."),
-    isAgree: z.boolean(),
-}).refine((data) => data.password === data.confirm_password, {
-  message: "Passwords do not match",
-  path: ["confirm_password"],
-}).refine((data) => data.isAgree === true, {
-    message: "You must accept Terms & Conditions",
-    path: ["isAgree"],
-  });
-
-
-
 export const otpSchema = z.object({
   otp: z.string().length(6, "OTP must be 6 digits"),
 });
@@ -50,3 +24,41 @@ export const resetPasswordSchema = z
     message: "Passwords do not match",
     path: ["confirm"],
   });
+
+export const updateProfileSchema = z.object({
+  firstName: z
+    .string()
+    .trim()
+    .min(1, "First name is required")
+    .max(80, "First name is too long"),
+  lastName: z
+    .string()
+    .trim()
+    .max(80, "Last name is too long")
+    .optional(),
+  phone: z
+    .string()
+    .trim()
+    .max(30, "Phone number is too long")
+    .optional(),
+});
+
+export const changePasswordSchema = z
+  .object({
+    oldPassword: z.string().min(1, "Current password is required"),
+    newPassword: z
+      .string()
+      .min(6, "New password must be at least 6 characters"),
+    confirmPassword: z.string().min(1, "Please confirm your new password"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  })
+  .refine((data) => data.oldPassword !== data.newPassword, {
+    message: "New password must be different from your current password",
+    path: ["newPassword"],
+  });
+
+export type TUpdateProfileInput = z.infer<typeof updateProfileSchema>;
+export type TChangePasswordInput = z.infer<typeof changePasswordSchema>;

@@ -31,6 +31,18 @@ export const authApi = baseApi.injectEndpoints({
       providesTags: ["User", "Auth"],
     }),
 
+    updateMe: builder.mutation<
+      TApiResponse<TCurrentUser>,
+      { firstName?: string; lastName?: string | null; phone?: string | null }
+    >({
+      query: (data) => ({
+        url: "/auth/me",
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["User", "Auth"],
+    }),
+
     changePassword: builder.mutation<
       TApiResponse<null>,
       { oldPassword: string; newPassword: string }
@@ -86,6 +98,7 @@ export const authApi = baseApi.injectEndpoints({
 export const {
   useLoginMutation,
   useGetMeQuery,
+  useUpdateMeMutation,
   useChangePasswordMutation,
   useForgotPasswordMutation,
   useVerifyResetOtpMutation,
